@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Concept site for a fictional company: keep it out of search results -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Quarry &amp; Lane">
+<meta property="og:description" content="Concept site for a commercial production company in Toronto.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0c'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' font-style='italic' text-anchor='middle' fill='%23cdb796'%3E%26%3C/text%3E%3C/svg%3E">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Quarry &amp; Lane</title>
+<meta name="description" content="Quarry & Lane is a commercial production company in Toronto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: reel-first and full-bleed; type set like end credits; one committed dark look */
+:root {
+  --ink: #0b0b0c;
+  --panel: #151517;
+  --line: #29292d;
+  --fg: #edebe6;
+  --mute: #8d8b86;
+  --dim: #4a4946;
+  --warm: #cdb796;
+  --veil: rgba(11, 11, 12, 0.86);
+  --shade: rgba(0, 0, 0, 0.6);
+  --display: 'Instrument Serif', 'Iowan Old Style', 'Times New Roman', serif;
+  --sans: 'Inter Tight', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --gut: clamp(16px, 3vw, 40px);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--ink); color: var(--fg); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
+.wrap { padding-left: max(var(--gut), env(safe-area-inset-left, 0px)); padding-right: max(var(--gut), env(safe-area-inset-right, 0px)); max-width: 1680px; margin-left: auto; margin-right: auto; }
+.eyebrow { font: 500 11px/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+h1, h2, h3 { text-wrap: balance; font-weight: 400; margin: 0; }
+
+/* Header */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 41; background: var(--ink); }
+.hd { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 40; transition: background .35s, border-color .35s; border-bottom: 1px solid transparent; }
+.hd.solid { background: var(--veil); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-color: var(--line); }
+.hd .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+.logo { font: 400 27px/1 var(--display); letter-spacing: 0.005em; white-space: nowrap; }
+.logo em { color: var(--warm); }
+nav.main { display: flex; gap: 30px; font-size: 14px; }
+nav.main a { color: var(--mute); transition: color .2s; }
+nav.main a:hover, nav.main a.on { color: var(--fg); }
+.menu-btn { display: none; background: none; border: 0; font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; padding: 10px 0; cursor: pointer; }
+.drawer { position: fixed; inset: 0; z-index: 39; background: var(--ink); padding-top: calc(env(safe-area-inset-top, 0px) + 100px); }
+.drawer a { display: block; font: 400 48px/1.15 var(--display); }
+.drawer a.on { color: var(--warm); font-style: italic; }
+.drawer .eyebrow { margin-top: 36px; }
+@media (max-width: 860px) { nav.main { display: none; } .menu-btn { display: block; } }
+
+/* Hero reel */
+.hero { position: relative; height: min(86svh, 940px); min-height: 480px; background: #000; overflow: hidden; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-ui { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: 36px; padding-top: 120px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; background: linear-gradient(transparent, var(--shade)); }
+.cap { min-width: 0; }
+.cap.swap { animation: capIn .5s ease-out; }
+@keyframes capIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.cap h2 { font: 400 clamp(36px, 5.6vw, 88px)/0.96 var(--display); margin: 14px 0 12px; }
+.cap h2 i { color: var(--warm); }
+.cap .who { font-size: 14px; color: var(--mute); }
+.ctrls { display: flex; gap: 10px; align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(237,235,230,.35); background: rgba(11,11,12,.25); border-radius: 999px; padding: 12px 20px; font-size: 14px; cursor: pointer; transition: background .2s, border-color .2s; white-space: nowrap; }
+.pill:hover { background: var(--fg); color: var(--ink); border-color: var(--fg); }
+.pill.icon { padding: 12px 14px; }
+.tri { width: 0; height: 0; border-left: 9px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.bars { display: inline-flex; gap: 3px; } .bars i { width: 3px; height: 11px; background: currentColor; }
+.prog { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 3px; height: 2px; }
+.prog span { flex: 1; background: rgba(237,235,230,.18); position: relative; overflow: hidden; }
+.prog span i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--fg); }
+@media (max-width: 640px) { .hero { height: 78svh; } .hero-ui { grid-template-columns: 1fr; } .ctrls .label-long { display: none; } }
+
+/* Sections */
+section.block { padding-block: clamp(56px, 9vw, 128px); }
+.sh { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid var(--line); padding-top: 16px; margin-bottom: 32px; }
+.sh a { font-size: 14px; color: var(--mute); } .sh a:hover { color: var(--fg); }
+.intro p { font: 400 clamp(28px, 3.7vw, 56px)/1.1 var(--display); margin: 0; max-width: 30ch; }
+.intro p em { color: var(--warm); }
+.intro .sub { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 48px; max-width: 980px; color: var(--mute); font-size: 15px; }
+.intro .sub b { display: block; color: var(--fg); font-weight: 500; margin-bottom: 6px; }
+
+/* Work cards */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 20px; }
+.card { grid-column: span 6; display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; }
+.card.wide { grid-column: span 12; }
+.grid.thirds .card { grid-column: span 4; }
+.frame { position: relative; aspect-ratio: 16 / 9; max-width: 100%; overflow: hidden; background: var(--panel); }
+.card.wide .frame { aspect-ratio: 2.39 / 1; }
+.frame canvas { width: 100%; height: 100%; display: block; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.card:hover .frame canvas, .card:focus-visible .frame canvas { transform: scale(1.035); }
+.frame .dur { position: absolute; top: 12px; right: 12px; font: 500 11px/1 var(--mono); letter-spacing: .08em; background: rgba(11,11,12,.6); padding: 6px 8px; }
+.frame .play { position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
+.card:hover .play, .card:focus-visible .play { opacity: 1; transform: none; }
+.meta { display: flex; justify-content: space-between; gap: 16px; padding-top: 14px; }
+.meta .t { font: 400 24px/1.15 var(--display); min-width: 0; }
+.meta .t i { color: var(--warm); }
+.meta .d { font-size: 13px; color: var(--mute); text-align: right; white-space: nowrap; padding-top: 4px; }
+@media (max-width: 980px) { .grid.thirds .card { grid-column: span 6; } }
+@media (max-width: 680px) { .card, .grid.thirds .card { grid-column: span 12; } .card.wide .frame { aspect-ratio: 16 / 9; } }
+
+/* Director roster */
+.roster { position: relative; overflow: hidden; }
+.roster > canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; pointer-events: none; }
+.roster.lit > canvas { opacity: .6; }
+.roster .inner { position: relative; }
+.names { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.names a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 10px 0 8px; border-bottom: 1px solid var(--line); }
+.names .n { font: 400 clamp(40px, 7.2vw, 116px)/1 var(--display); transition: color .25s; overflow-wrap: anywhere; }
+.names .f { font: 500 11px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); text-align: right; }
+.names:hover .n { color: var(--dim); }
+.names a:hover .n, .names a:focus-visible .n { color: var(--fg); font-style: italic; }
+@media (max-width: 560px) { .names a { grid-template-columns: 1fr; gap: 4px; } .names .f { text-align: left; } }
+
+/* News */
+.news-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; }
+.news-item { display: block; }
+.news-item .frame { aspect-ratio: 4 / 3; margin-bottom: 16px; }
+.news-item h3 { font: 400 26px/1.15 var(--display); margin: 8px 0; }
+.news-item p { color: var(--mute); font-size: 15px; margin: 0; }
+.news-list { border-top: 1px solid var(--line); }
+.news-line { display: grid; grid-template-columns: 140px minmax(0, 1fr) 220px; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.news-line h3 { font: 400 clamp(26px, 3vw, 40px)/1.1 var(--display); margin-bottom: 10px; }
+.news-line p { color: var(--mute); margin: 0; max-width: 62ch; }
+.news-line .frame { aspect-ratio: 4 / 3; }
+@media (max-width: 860px) { .news-row { grid-template-columns: 1fr; } .news-line { grid-template-columns: 1fr; gap: 12px; } .news-line .frame { max-width: 360px; } }
+
+/* Space teaser + page */
+.split { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.split .frame { aspect-ratio: 3 / 2; }
+.split h2 { font: 400 clamp(36px, 4.6vw, 68px)/1 var(--display); margin: 14px 0 18px; }
+.split p { color: var(--mute); max-width: 46ch; }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+.specs { width: 100%; border-collapse: collapse; font-size: 15px; }
+.specs th, .specs td { text-align: left; padding: 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.specs th { font: 500 11px/1.6 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); width: 34%; padding-right: 16px; }
+.specs td { font-variant-numeric: tabular-nums; }
+.plan { width: 100%; height: auto; display: block; }
+.plan text { font-family: var(--mono); font-size: 11px; fill: var(--mute); letter-spacing: .06em; }
+.plan .room { fill: var(--panel); stroke: var(--dim); }
+.plan .stage { fill: none; stroke: var(--fg); stroke-width: 1.5; }
+.plan .cyc { fill: rgba(205,183,150,.14); stroke: var(--warm); }
+.plan .dim { stroke: var(--dim); stroke-dasharray: 3 3; }
+.plan text.big { font-family: var(--display); font-size: 22px; fill: var(--fg); letter-spacing: 0; }
+
+/* Page headers */
+.page-hd { padding-top: calc(env(safe-area-inset-top, 0px) + 150px); padding-bottom: 40px; }
+.page-hd h1 { font: 400 clamp(56px, 10vw, 168px)/0.9 var(--display); }
+.page-hd h1 i { color: var(--warm); }
+.page-hd .lede { color: var(--mute); max-width: 56ch; margin-top: 24px; font-size: 17px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; }
+.tab { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; font-size: 13px; color: var(--mute); cursor: pointer; }
+.tab.on, .tab:hover { color: var(--ink); background: var(--fg); border-color: var(--fg); }
+.tab.big { font: 400 22px/1 var(--display); padding: 10px 20px; }
+
+/* Directors index + detail */
+.dir-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 20px; }
+.dir-card .frame { aspect-ratio: 4 / 5; }
+.dir-card h3 { font: 400 34px/1.05 var(--display); margin: 16px 0 6px; }
+.dir-card p { color: var(--mute); font-size: 14px; margin: 0; }
+@media (max-width: 980px) { .dir-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .dir-cards { grid-template-columns: 1fr; } .dir-card .frame { aspect-ratio: 4 / 3; } }
+.dir-hero { position: relative; height: min(72svh, 760px); min-height: 420px; background: #000; overflow: hidden; }
+.dir-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dir-hero .hero-ui h1 { font: 400 clamp(52px, 9vw, 150px)/0.9 var(--display); margin-top: 12px; }
+.bio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; }
+.bio p { font: 400 clamp(22px, 2.3vw, 32px)/1.3 var(--display); margin: 0 0 1em; max-width: 40ch; }
+.bio .facts { color: var(--mute); font-size: 14px; display: grid; gap: 16px; align-content: start; }
+.bio .facts b { display: block; color: var(--fg); font-weight: 500; }
+@media (max-width: 760px) { .bio { grid-template-columns: 1fr; } }
+.back { font-size: 14px; color: var(--mute); display: inline-block; margin-bottom: 24px; }
+.back:hover { color: var(--fg); }
+
+/* About */
+.statement { font: 400 clamp(34px, 5vw, 80px)/1.02 var(--display); max-width: 20ch; }
+.statement em { color: var(--warm); }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.cols h3 { font: 400 28px/1.1 var(--display); margin: 14px 0 10px; }
+.cols p { color: var(--mute); margin: 0; }
+@media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+.people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.people div { padding: 20px 20px 20px 0; border-bottom: 1px solid var(--line); }
+.people b { display: block; font: 400 26px/1.15 var(--display); }
+.people span { color: var(--mute); font-size: 14px; }
+@media (max-width: 860px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.facts-line { display: flex; flex-wrap: wrap; gap: 10px 40px; font: 500 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+.facts-line b { color: var(--fg); font-weight: 500; }
+.clients { columns: 3 200px; column-gap: 20px; font: 400 26px/1.5 var(--display); color: var(--mute); }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; border-top: 1px solid var(--line); }
+.rep { padding: 24px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.rep h3 { font: 400 28px/1.1 var(--display); margin: 10px 0 8px; }
+.rep .line { display: flex; align-items: center; gap: 10px; color: var(--mute); font-size: 15px; overflow-wrap: anywhere; }
+.copy { background: none; border: 1px solid var(--line); color: var(--mute); border-radius: 999px; font: 500 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 6px 9px; cursor: pointer; flex: none; }
+.copy:hover { color: var(--fg); border-color: var(--fg); }
+@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+form.brief { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 920px; }
+form.brief .full { grid-column: 1 / -1; }
+form.brief label { display: grid; gap: 8px; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+form.brief input, form.brief select, form.brief textarea { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--dim); color: var(--fg); font: 400 18px/1.4 var(--sans); padding: 10px 0; border-radius: 0; }
+form.brief select option { background: var(--panel); }
+form.brief input:focus, form.brief textarea:focus, form.brief select:focus { outline: none; border-color: var(--warm); }
+form.brief textarea { min-height: 120px; resize: vertical; }
+.sent { font: 400 28px/1.2 var(--display); color: var(--warm); }
+@media (max-width: 640px) { form.brief { grid-template-columns: 1fr; } }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); padding-block: 56px 40px; margin-top: 40px; }
+.ft { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+.ft .big { font: 400 clamp(40px, 5vw, 72px)/0.95 var(--display); }
+.ft .big em { color: var(--warm); }
+.ft p { margin: 8px 0 0; color: var(--mute); font-size: 14px; }
+.concept { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 12.5px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.concept b { color: var(--mute); font-weight: 500; }
+@media (max-width: 860px) { .ft { grid-template-columns: 1fr 1fr; } .ft > :first-child { grid-column: 1 / -1; } }
+
+/* Player modal */
+.modal { position: fixed; inset: 0; z-index: 60; background: var(--ink); overflow-y: auto; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.m-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-block: 20px; }
+.m-top h3 { font: 400 clamp(26px, 3.4vw, 46px)/1.05 var(--display); margin-top: 8px; }
+.m-top h3 i { color: var(--warm); }
+.m-stage { position: relative; width: min(calc(100% - 2 * var(--gut)), calc((100svh - 230px) * 1.7778)); aspect-ratio: 16 / 9; max-width: 100%; margin: 0 auto; background: #000; }
+.m-stage canvas { width: 100%; height: 100%; display: block; cursor: pointer; }
+.m-bar { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding-block: 16px; max-width: calc((100svh - 230px) * 1.7778 + 2 * var(--gut)); }
+.tc { font: 500 12px/1 var(--mono); letter-spacing: .06em; font-variant-numeric: tabular-nums; color: var(--mute); }
+.scrub { height: 18px; position: relative; cursor: pointer; }
+.scrub::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: var(--line); }
+.scrub i { position: absolute; left: 0; top: 8px; height: 2px; background: var(--fg); width: 0; }
+.m-credits { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px 20px; padding-block: 12px 40px; max-width: calc((100svh - 230px) * 1.7778 + 2 * var(--gut)); }
+.m-credits div { font-size: 14px; } .m-credits span { display: block; margin-bottom: 4px; }
+.m-note { color: var(--dim); font-size: 12.5px; grid-column: 1 / -1; }
+
+/* CMS section toggles */
+.edit-pill { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 45; background: var(--fg); color: var(--ink); border: 0; border-radius: 999px; padding: 10px 16px; font: 500 12px/1 var(--sans); cursor: pointer; box-shadow: 0 8px 30px rgba(0,0,0,.4); }
+.edit-panel { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(64px + env(safe-area-inset-bottom, 0px)); z-index: 45; width: min(330px, calc(100vw - 32px)); background: var(--panel); border: 1px solid var(--line); padding: 20px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.edit-panel h4 { margin: 0 0 6px; font: 400 24px/1.1 var(--display); }
+.edit-panel p { margin: 0 0 14px; color: var(--mute); font-size: 13px; }
+.edit-panel label { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; cursor: pointer; }
+.edit-panel input { accent-color: var(--warm); width: 18px; height: 18px; }
+@media (max-width: 700px) { .edit-pill, .edit-panel { display: none; } }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Quarry and Lane, home">Quarry <em>&amp;</em> Lane</a>
+    <nav class="main" id="nav" aria-label="Main">
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#directors" data-nav="directors">Directors</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#space" data-nav="space">Space</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button>
+  </div>
+</header>
+<div class="drawer wrap" id="drawer" hidden>
+  <a href="#work" data-nav="work">Work &amp; News</a>
+  <a href="#directors" data-nav="directors">Directors</a>
+  <a href="#about" data-nav="about">About</a>
+  <a href="#space" data-nav="space">Space</a>
+  <a href="#contact" data-nav="contact">Contact</a>
+  <div class="eyebrow">Liberty Village, Toronto</div>
+</div>
+
+<main id="main">
+  <!-- HOME -->
+  <div class="view" data-view="home">
+    <div class="hero">
+      <canvas id="heroCanvas" aria-label="Showreel"></canvas>
+      <div class="hero-ui wrap">
+        <div class="cap" id="cap">
+          <div class="eyebrow" id="capEyebrow">Showreel 2026</div>
+          <h2 id="capTitle">Halyard Motors <i>Night Shift</i></h2>
+          <div class="who" id="capWho">Directed by Ansel Varga</div>
+        </div>
+        <div class="ctrls">
+          <button class="pill icon" id="heroToggle" aria-label="Pause showreel"><span class="bars"><i></i><i></i></span></button>
+          <button class="pill" id="heroWatch"><span class="tri"></span><span>Watch <span class="label-long">the full </span>reel</span></button>
+        </div>
+      </div>
+      <div class="prog" id="prog"></div>
+    </div>
+
+    <section class="block intro wrap" data-section="intro">
+      <p>Quarry &amp; Lane is a commercial production company in Toronto. We make advertising, branded films and music videos with <em>six directors</em> and one stage.</p>
+      <div class="sub">
+        <div><b>Production</b>Broadcast, online and social, from first bid to final delivery.</div>
+        <div><b>Service production</b>Crew, permits, locations and tax credits for visiting companies.</div>
+        <div><b>Studio B</b>A 2,400 sq ft stage with a 40 ft hard cyc, five minutes from downtown.</div>
+      </div>
+    </section>
+
+    <section class="wrap" data-section="work" style="padding-bottom: clamp(56px, 9vw, 128px);">
+      <div class="sh"><span class="eyebrow">Selected work</span><a href="#work">All work →</a></div>
+      <div class="grid" id="homeWork"></div>
+    </section>
+
+    <section class="roster block" id="roster" data-section="directors">
+      <canvas id="rosterCanvas" aria-hidden="true"></canvas>
+      <div class="inner wrap">
+        <div class="sh" style="border-top: 0; padding-top: 0;"><span class="eyebrow">Directors</span><a href="#directors">Roster →</a></div>
+        <ul class="names" id="homeNames"></ul>
+      </div>
+    </section>
+
+    <section class="block wrap" data-section="news">
+      <div class="sh"><span class="eyebrow">News</span><a href="#news">All news →</a></div>
+      <div class="news-row" id="homeNews"></div>
+    </section>
+
+    <section class="wrap" data-section="space" style="padding-bottom: clamp(56px, 9vw, 128px);">
+      <div class="sh"><span class="eyebrow">The space</span><a href="#space">Studio B →</a></div>
+      <div class="split">
+        <div class="frame"><canvas data-scene="cyc" data-palette="frost" data-seed="3" aria-hidden="true"></canvas></div>
+        <div>
+          <div class="eyebrow">Available for outside bookings</div>
+          <h2>Studio B</h2>
+          <p>A drive-in stage with a 40 ft hard cyc, 22 ft grid and full blackout. Hair and makeup, wardrobe and a client lounge are on the same floor.</p>
+          <p style="margin-top: 28px;"><a class="pill" href="#space">See specs and floor plan</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- WORK -->
+  <div class="view" data-view="work" hidden>
+    <div class="page-hd wrap">
+      <div class="eyebrow">Work &amp; News</div>
+      <h1>Work</h1>
+      <div class="tabs" role="tablist" aria-label="Work or news">
+        <a class="tab big on" href="#work" role="tab" aria-selected="true">Work</a>
+        <a class="tab big" href="#news" role="tab" aria-selected="false">News</a>
+      </div>
+      <div class="tabs" id="filters" aria-label="Filter by type"></div>
+    </div>
+    <section class="wrap" style="padding-bottom: 80px;"><div class="grid thirds" id="allWork"></div></section>
+  </div>
+
+  <!-- NEWS -->
+  <div class="view" data-view="news" hidden>
+    <div class="page-hd wrap">
+      <div class="eyebrow">Work &amp; News</div>
+      <h1>News</h1>
+      <div class="tabs" role="tablist" aria-label="Work or news">
+        <a class="tab big" href="#work" role="tab" aria-selected="false">Work</a>
+        <a class="tab big on" href="#news" role="tab" aria-selected="true">News</a>
+      </div>
+    </div>
+    <section class="wrap" style="padding-bottom: 80px;"><div class="news-list" id="allNews"></div></section>
+  </div>
+
+  <!-- DIRECTORS -->
+  <div class="view" data-view="directors" hidden>
+    <div class="page-hd wrap">
+      <div class="eyebrow">Roster</div>
+      <h1>Directors</h1>
+      <p class="lede">Six directors with different strengths. Each one is represented exclusively by Quarry &amp; Lane in Canada.</p>
+    </div>
+    <section class="wrap" style="padding-bottom: 80px;"><div class="dir-cards" id="dirCards"></div></section>
+  </div>
+
+  <!-- DIRECTOR DETAIL -->
+  <div class="view" data-view="director" hidden>
+    <div class="dir-hero">
+      <canvas id="dirCanvas" aria-hidden="true"></canvas>
+      <div class="hero-ui wrap">
+        <div class="cap">
+          <div class="eyebrow" id="dFocus"></div>
+          <h1 id="dName"></h1>
+        </div>
+        <div class="ctrls"><button class="pill" id="dWatch"><span class="tri"></span>Watch reel</button></div>
+      </div>
+    </div>
+    <section class="block wrap">
+      <a class="back" href="#directors">← All directors</a>
+      <div class="bio">
+        <div class="facts" id="dFacts"></div>
+        <div id="dBio"></div>
+      </div>
+    </section>
+    <section class="wrap" style="padding-bottom: 80px;">
+      <div class="sh"><span class="eyebrow">Selected work</span><span class="eyebrow" id="dCount"></span></div>
+      <div class="grid" id="dWork"></div>
+    </section>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="view" data-view="about" hidden>
+    <div class="page-hd wrap">
+      <div class="eyebrow">About</div>
+      <p class="statement" style="margin-top: 24px;">A small company on purpose. <em>Six directors,</em> one stage, and a production team that has worked together since 2012.</p>
+    </div>
+    <section class="block wrap">
+      <div class="facts-line"><span>Founded <b>2012</b></span><span>Directors <b>6</b></span><span>Stages <b>1</b></span><span>Based in <b>Liberty Village, Toronto</b></span></div>
+    </section>
+    <section class="wrap">
+      <div class="cols">
+        <div><div class="eyebrow">01 · Bid</div><h3>Production</h3><p>Full-service production for broadcast, online and social. We bid honestly, crew from Toronto's best departments and travel when the idea needs it.</p></div>
+        <div><div class="eyebrow">02 · Shoot</div><h3>Service production</h3><p>International companies shooting in Canada use us for crew, permits, locations, equipment and the tax-credit paperwork.</p></div>
+        <div><div class="eyebrow">03 · Deliver</div><h3>Post supervision</h3><p>We stay on through edit, colour, sound and finishing, so the film that airs is the film that was pitched.</p></div>
+      </div>
+    </section>
+    <section class="block wrap">
+      <div class="sh"><span class="eyebrow">Leadership</span></div>
+      <div class="people">
+        <div><b>Dana Whitcombe</b><span>Founder &amp; Executive Producer</span></div>
+        <div><b>Sam Petrakis</b><span>Head of Production</span></div>
+        <div><b>Lena Ostrowski</b><span>Director Representation</span></div>
+        <div><b>Jules Amari</b><span>Studio Manager</span></div>
+      </div>
+    </section>
+    <section class="wrap" style="padding-bottom: 80px;">
+      <div class="sh"><span class="eyebrow">Selected clients</span></div>
+      <div class="clients">
+        <div>Halyard Motors</div><div>Kestrel Outerwear</div><div>Marlow Coffee</div><div>Brightwater Mobile</div><div>Fieldhouse</div><div>Tamarack Insurance</div><div>Cedar &amp; Salt</div><div>Northline Rail</div><div>Ostrom Running</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SPACE -->
+  <div class="view" data-view="space" hidden>
+    <div class="dir-hero">
+      <canvas id="spaceCanvas" aria-label="Studio B"></canvas>
+      <div class="hero-ui wrap">
+        <div class="cap">
+          <div class="eyebrow">The space · Available for outside bookings</div>
+          <h1>Studio <i style="color: var(--warm);">B</i></h1>
+        </div>
+        <div class="ctrls"><a class="pill" href="#contact">Request a hold</a></div>
+      </div>
+    </div>
+    <section class="block wrap">
+      <div class="split" style="align-items: start;">
+        <div>
+          <table class="specs">
+            <tbody>
+              <tr><th scope="row">Stage</th><td>60 × 40 ft (18.3 × 12.2 m), 2,400 sq ft</td></tr>
+              <tr><th scope="row">Cyc</th><td>Hard cyc, 40 ft wide × 18 ft high, two walls. Painted white; green on request.</td></tr>
+              <tr><th scope="row">Grid</th><td>22 ft (6.7 m) pipe grid, full stage</td></tr>
+              <tr><th scope="row">Power</th><td>400 A, 3-phase, tie-in panel on stage</td></tr>
+              <tr><th scope="row">Load-in</th><td>Drive-in door, 12 × 14 ft, street level</td></tr>
+              <tr><th scope="row">Blackout</th><td>Full. Sound-treated walls.</td></tr>
+              <tr><th scope="row">Support</th><td>Hair &amp; makeup for 4, wardrobe, production office, client lounge, kitchen</td></tr>
+              <tr><th scope="row">Parking</th><td>8 spaces and one truck bay</td></tr>
+              <tr><th scope="row">Rates</th><td>Day, pre-light and weekly rates on request</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom: 14px;">Floor plan · not to scale</div>
+          <svg class="plan" viewBox="0 0 520 380" role="img" aria-label="Floor plan of Studio B: a 60 by 40 foot stage with a corner cyc, support rooms along the right side and a drive-in door at the bottom.">
+            <rect class="stage" x="20" y="30" width="330" height="230"></rect>
+            <path class="cyc" d="M 21 31 H 300 V 62 H 92 Q 52 62 52 102 V 230 H 21 Z"></path>
+            <text class="big" x="160" y="170">Stage</text>
+            <text x="120" y="51">HARD CYC · 40 FT</text>
+            <rect class="room" x="362" y="30" width="138" height="70"></rect><text x="372" y="70">H&amp;MU</text>
+            <rect class="room" x="362" y="108" width="138" height="56"></rect><text x="372" y="141">WARDROBE</text>
+            <rect class="room" x="362" y="172" width="138" height="88"></rect><text x="372" y="220">CLIENT LOUNGE</text>
+            <rect class="room" x="20" y="272" width="200" height="60"></rect><text x="30" y="306">PRODUCTION OFFICE</text>
+            <rect class="room" x="228" y="272" width="122" height="60"></rect><text x="238" y="306">KITCHEN</text>
+            <line x1="250" y1="260" x2="330" y2="260" stroke="var(--warm)" stroke-width="5"></line>
+            <text x="252" y="252">DRIVE-IN 12×14</text>
+            <line class="dim" x1="20" y1="18" x2="350" y2="18"></line><text x="165" y="13">60 FT</text>
+            <line class="dim" x1="8" y1="30" x2="8" y2="260"></line><text x="0" y="370">40 FT ↕ · GRID 22 FT</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="view" data-view="contact" hidden>
+    <div class="page-hd wrap">
+      <div class="eyebrow">Contact</div>
+      <h1>Say <i>hello.</i></h1>
+      <p class="lede">Send boards, a script or a rough idea. We reply to every brief within one working day.</p>
+    </div>
+    <section class="wrap">
+      <div class="contact-grid" id="reps"></div>
+    </section>
+    <section class="block wrap">
+      <div class="sh"><span class="eyebrow">Send a brief</span></div>
+      <form class="brief" id="brief" novalidate>
+        <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+        <label for="f-co">Agency or brand<input id="f-co" name="company" autocomplete="organization"></label>
+        <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+        <label for="f-type">Project type<select id="f-type" name="type"><option>Commercial</option><option>Branded film</option><option>Music video</option><option>Service production</option><option>Studio B booking</option></select></label>
+        <label class="full" for="f-msg">Brief<textarea id="f-msg" name="message" placeholder="Timing, budget range, what you're making"></textarea></label>
+        <div class="full"><button class="pill" type="submit">Send brief</button></div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div class="big">Quarry <em>&amp;</em><br>Lane</div>
+      <div><div class="eyebrow">Studio</div><p>Liberty Village<br>Toronto, Ontario</p></div>
+      <div><div class="eyebrow">Contact</div><p>hello@quarryandlane.example<br>416 555 0142</p></div>
+      <div><div class="eyebrow">Follow</div><p>Instagram @quarryandlane<br>Vimeo /quarryandlane</p></div>
+    </div>
+    <div class="concept">
+      <span><b>Concept site.</b> Quarry &amp; Lane, its directors, clients and films are fictional. Footage is generated in code as a stand-in for real clips.</span>
+      <span>Design &amp; build: <b class="designer">Raghuveer Reddy Kuruguntla</b></span>
+    </div>
+  </div>
+</footer>
+
+<button class="edit-pill" id="editBtn" aria-expanded="false" aria-controls="editPanel">Show / hide sections</button>
+<div class="edit-panel" id="editPanel" hidden>
+  <h4>Home page sections</h4>
+  <p>In the CMS build, each home page section has an on/off switch, so the team can hide one without breaking the layout. Try it.</p>
+  <div id="editList"></div>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="m-top wrap">
+    <div><div class="eyebrow" id="mEyebrow"></div><h3 id="mTitle"></h3></div>
+    <button class="pill" id="mClose">Close</button>
+  </div>
+  <div class="m-stage"><canvas id="mCanvas" aria-label="Video preview, click to pause or play"></canvas></div>
+  <div class="m-bar wrap">
+    <button class="pill icon" id="mPlay" aria-label="Pause"><span class="bars"><i></i><i></i></span></button>
+    <span class="tc" id="mTc">00:00:00:00</span>
+    <div class="scrub" id="mScrub" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <span class="tc" id="mDur"></span>
+  </div>
+  <div class="m-credits wrap" id="mCredits"></div>
+</div>
+
+<script src="reel.js"></script>
+<script>
+(function () {
+  const DESIGNER = 'Raghuveer Reddy Kuruguntla';
+  document.querySelectorAll('.designer').forEach(function (el) { el.textContent = DESIGNER; });
+
+  // ---- Content (stands in for the CMS collections) ----
+  const DIRECTORS = [
+    { slug: 'ansel-varga', name: 'Ansel Varga', focus: 'Automotive & visual', shot: { scene: 'road', palette: 'sodium', seed: 4 },
+      bio: ['Ansel shoots cars the way other directors shoot faces. He came up as a camera operator on car commercials and still runs the second unit himself.', 'His work is mostly at night, mostly practical, and almost always on a real road.'],
+      facts: [['Based', 'Toronto'], ['Represented', 'Canada'], ['Known for', 'Night exteriors, practical driving, tracking vehicles']] },
+    { slug: 'rhea-calloway', name: 'Rhea Calloway', focus: 'Comedy & dialogue', shot: { scene: 'window', palette: 'rose', seed: 11 },
+      bio: ['Rhea directs performance. She spent eight years in improv before her first spot, and she still rewrites in rehearsal.', 'Her films are quiet, quick and usually set in one room.'],
+      facts: [['Based', 'Toronto & Montréal'], ['Represented', 'Canada'], ['Known for', 'Dialogue, ensemble casts, single-location comedy']] },
+    { slug: 'priya-holm', name: 'Priya Holm', focus: 'Documentary & real people', shot: { scene: 'ridges', palette: 'moss', seed: 7 },
+      bio: ['Priya finds the people first and writes the film around them. Her crews are small and her shoots run long.', 'She has made films in the Yukon, Newfoundland and a lot of parking lots.'],
+      facts: [['Based', 'Vancouver'], ['Represented', 'Canada'], ['Known for', 'Non-actors, remote locations, natural light']] },
+    { slug: 'the-lowells', name: 'The Lowells', focus: 'Fashion & music', shot: { scene: 'city', palette: 'rose', seed: 21 },
+      bio: ['Twin sisters who share every credit. They started with music videos for friends and still edit their own work.', 'Expect colour, movement and very little dialogue.'],
+      facts: [['Based', 'Toronto'], ['Represented', 'Canada & US'], ['Known for', 'Music videos, fashion, choreography']] },
+    { slug: 'mateo-brandt', name: 'Mateo Brandt', focus: 'Sport & stunt', shot: { scene: 'horizon', palette: 'ember', seed: 5 },
+      bio: ['Mateo was a competitive cyclist before he picked up a camera. He builds his own rigs and is usually strapped to one of them.', 'He likes long lenses, real athletes and early call times.'],
+      facts: [['Based', 'Calgary'], ['Represented', 'Canada'], ['Known for', 'Athletes, action, custom camera rigs']] },
+    { slug: 'odile-marchetti', name: 'Odile Marchetti', focus: 'Tabletop & visual effects', shot: { scene: 'sea', palette: 'tide', seed: 9 },
+      bio: ['Odile makes small things look enormous. She trained in VFX and plans every frame before the shoot.', 'Food, liquid and product films, mostly in-camera.'],
+      facts: [['Based', 'Toronto'], ['Represented', 'Canada'], ['Known for', 'Tabletop, liquids, high-speed photography']] }
+  ];
+  const D = {}; DIRECTORS.forEach(function (d) { D[d.slug] = d; });
+
+  const WORK = [
+    { brand: 'Halyard Motors', title: 'Night Shift', dir: 'ansel-varga', agency: 'Common Room', type: 'Commercial', len: '0:60', s: ['road', 'sodium', 4] },
+    { brand: 'Kestrel Outerwear', title: 'Weather Report', dir: 'priya-holm', agency: 'Northward', type: 'Commercial', len: '0:90', s: ['ridges', 'frost', 12] },
+    { brand: 'Marlow Coffee', title: 'First Pour', dir: 'rhea-calloway', agency: 'Halfmoon & Co.', type: 'Commercial', len: '0:30', s: ['window', 'dusk', 3] },
+    { brand: 'Brightwater Mobile', title: 'Signal', dir: 'the-lowells', agency: 'Common Room', type: 'Commercial', len: '0:45', s: ['city', 'rose', 21] },
+    { brand: 'Fieldhouse', title: 'Long Season', dir: 'mateo-brandt', agency: 'Long Table', type: 'Branded', len: '2:10', s: ['horizon', 'ember', 5] },
+    { brand: 'Cedar & Salt', title: 'Catch of the Day', dir: 'odile-marchetti', agency: 'Field Office', type: 'Commercial', len: '0:15', s: ['sea', 'tide', 9] },
+    { brand: 'Tamarack Insurance', title: 'Small Print', dir: 'rhea-calloway', agency: 'Northward', type: 'Commercial', len: '0:30', s: ['window', 'ink', 18] },
+    { brand: 'Ferro', title: 'Undertow', dir: 'the-lowells', agency: 'Lantern Records', type: 'Music video', len: '3:40', s: ['sea', 'rose', 31] },
+    { brand: 'Northline Rail', title: 'Platform 4', dir: 'priya-holm', agency: 'Long Table', type: 'Branded', len: '1:30', s: ['city', 'frost', 8] },
+    { brand: 'Halyard Motors', title: 'Cold Start', dir: 'ansel-varga', agency: 'Common Room', type: 'Commercial', len: '0:30', s: ['ridges', 'ink', 15] },
+    { brand: 'Ostrom Running', title: 'Mile Zero', dir: 'mateo-brandt', agency: 'Field Office', type: 'Commercial', len: '0:60', s: ['road', 'dusk', 22] },
+    { brand: 'Lumi Skincare', title: 'Morning Light', dir: 'odile-marchetti', agency: 'Halfmoon & Co.', type: 'Commercial', len: '0:20', s: ['window', 'frost', 27] }
+  ];
+  const DOPS = ['Eli Marsh', 'Noor Haddad', 'Kai Lindqvist', 'Bea Santos'], EDS = ['Tom Rourke', 'Ana Duval', 'Ines Park'];
+  WORK.forEach(function (w, i) {
+    w.id = i; w.shot = { scene: w.s[0], palette: w.s[1], seed: w.s[2] };
+    w.credits = [['Director', D[w.dir].name], [w.type === 'Music video' ? 'Label' : 'Agency', w.agency], ['Production', 'Quarry & Lane'], ['Director of photography', DOPS[i % 4]], ['Editor', EDS[i % 3]], ['Colour', 'Saltframe']];
+  });
+
+  const NEWS = [
+    { date: '2026-11-18', title: 'Night Shift is live', body: 'Ansel Varga shot Halyard Motors’ winter campaign over four nights on the Gardiner and an empty stretch of Highway 7.', shot: { scene: 'road', palette: 'sodium', seed: 41 } },
+    { date: '2026-10-02', title: 'Rhea Calloway joins the roster', body: 'Rhea moves to Quarry & Lane for Canadian representation after two years of short films and a run of dialogue-led spots.', shot: { scene: 'window', palette: 'rose', seed: 42 } },
+    { date: '2026-08-21', title: 'Studio B reopens with a rebuilt cyc', body: 'Over the summer we rebuilt the cyc, raised the grid to 22 ft and added a second hair and makeup station.', shot: { scene: 'cyc', palette: 'frost', seed: 43 } },
+    { date: '2026-06-10', title: 'The Lowells direct Ferro’s Undertow', body: 'A single-night shoot on the Leslie Street Spit, with a cast of forty dancers and one very cold lake.', shot: { scene: 'sea', palette: 'rose', seed: 44 } },
+    { date: '2026-04-28', title: 'Priya Holm on finding real people', body: 'How the team behind Kestrel’s Weather Report found its cast of forecasters, fishers and one retired bush pilot.', shot: { scene: 'ridges', palette: 'frost', seed: 45 } }
+  ];
+  function fmtDate(s) { const d = new Date(s + 'T12:00:00'); return d.toLocaleDateString('en-CA', { day: 'numeric', month: 'short', year: 'numeric' }); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function cv(shot) { return '<canvas data-scene="' + shot.scene + '" data-palette="' + shot.palette + '" data-seed="' + shot.seed + '" aria-hidden="true"></canvas>'; }
+
+  function card(w, cls) {
+    return '<button class="card ' + (cls || '') + '" data-hover data-work="' + w.id + '" aria-label="Play ' + esc(w.brand + ', ' + w.title) + '">' +
+      '<div class="frame">' + cv(w.shot) + '<span class="dur">' + w.len + '</span><span class="play"><span class="tri"></span>Play</span></div>' +
+      '<div class="meta"><div class="t">' + esc(w.brand) + ' <i>' + esc(w.title) + '</i></div><div class="d">' + esc(D[w.dir].name) + '</div></div></button>';
+  }
+
+  // ---- Home ----
+  const featured = [0, 2, 1, 4, 3];
+  document.getElementById('homeWork').innerHTML = featured.map(function (id, i) { return card(WORK[id], i === 0 ? 'wide' : ''); }).join('');
+  document.getElementById('homeNames').innerHTML = DIRECTORS.map(function (d) {
+    return '<li><a href="#director-' + d.slug + '" data-slug="' + d.slug + '"><span class="n">' + esc(d.name) + '</span><span class="f">' + esc(d.focus) + '</span></a></li>';
+  }).join('');
+  document.getElementById('homeNews').innerHTML = NEWS.slice(0, 3).map(function (n) {
+    return '<a class="news-item" href="#news" data-hover><div class="frame">' + cv(n.shot) + '</div><div class="eyebrow">' + fmtDate(n.date) + '</div><h3>' + esc(n.title) + '</h3><p>' + esc(n.body) + '</p></a>';
+  }).join('');
+
+  // Hero reel with live caption
+  const heroShots = [0, 2, 3, 1, 5, 4, 7, 9].map(function (id) { const w = WORK[id]; return Object.assign({ dur: 3.6, work: w }, w.shot); });
+  const prog = document.getElementById('prog');
+  prog.innerHTML = heroShots.map(function () { return '<span><i></i></span>'; }).join('');
+  const segs = prog.querySelectorAll('i');
+  const cap = document.getElementById('cap');
+  let capTimer = 0;
+  const hero = Reel.player(document.getElementById('heroCanvas'), heroShots, {
+    autoplay: true,
+    onShot: function (i, s) {
+      document.getElementById('capEyebrow').textContent = 'Showreel 2026 · ' + String(i + 1).padStart(2, '0') + ' / ' + String(heroShots.length).padStart(2, '0');
+      document.getElementById('capTitle').innerHTML = esc(s.work.brand) + ' <i>' + esc(s.work.title) + '</i>';
+      document.getElementById('capWho').textContent = 'Directed by ' + D[s.work.dir].name;
+      cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap');
+    },
+    onTime: function (t) {
+      let acc = 0;
+      segs.forEach(function (el, i) { const d = heroShots[i].dur; el.style.width = Math.max(0, Math.min(1, (t - acc) / d)) * 100 + '%'; acc += d; });
+    }
+  });
+  const heroToggle = document.getElementById('heroToggle');
+  function syncHeroBtn() {
+    heroToggle.innerHTML = hero.playing ? '<span class="bars"><i></i><i></i></span>' : '<span class="tri"></span>';
+    heroToggle.setAttribute('aria-label', hero.playing ? 'Pause showreel' : 'Play showreel');
+  }
+  heroToggle.addEventListener('click', function () { hero._auto = false; hero.toggle(); syncHeroBtn(); });
+  syncHeroBtn();
+  document.getElementById('heroWatch').addEventListener('click', function () {
+    openPlayer({ eyebrow: 'Quarry & Lane · Showreel 2026', title: 'Showreel <i>2026</i>', shots: heroShots, credits: [['Production', 'Quarry & Lane'], ['Directors', 'Full roster'], ['Edit', 'Ana Duval'], ['Colour', 'Saltframe']] });
+  });
+
+  // Roster hover backdrop
+  const roster = document.getElementById('roster'), rc = document.getElementById('rosterCanvas');
+  let rShot = null, rRaf = 0, rT0 = 0;
+  function rLoop(now) { Reel.fit(rc); Reel.drawShot(rc, rShot, 2 + (now - rT0) / 1000, {}); rRaf = requestAnimationFrame(rLoop); }
+  document.getElementById('homeNames').addEventListener('pointerover', function (e) {
+    const a = e.target.closest('a[data-slug]'); if (!a) return;
+    const d = D[a.dataset.slug]; if (rShot === d.shot) return;
+    rShot = d.shot; roster.classList.add('lit');
+    if (Reel.reduced) { Reel.fit(rc); Reel.drawShot(rc, rShot, 3, {}); return; }
+    if (!rRaf) { rT0 = performance.now(); rRaf = requestAnimationFrame(rLoop); }
+  });
+  document.getElementById('homeNames').addEventListener('pointerleave', function () { roster.classList.remove('lit'); cancelAnimationFrame(rRaf); rRaf = 0; rShot = null; });
+
+  // ---- Work page ----
+  const types = ['All', 'Commercial', 'Branded', 'Music video'];
+  let filter = 'All';
+  const filtersEl = document.getElementById('filters');
+  function renderWork() {
+    filtersEl.innerHTML = types.map(function (t) { return '<button class="tab' + (t === filter ? ' on' : '') + '" data-f="' + t + '" aria-pressed="' + (t === filter) + '">' + t + '</button>'; }).join('');
+    const list = WORK.filter(function (w) { return filter === 'All' || w.type === filter; });
+    const el = document.getElementById('allWork');
+    el.innerHTML = list.map(function (w) { return card(w); }).join('');
+    Reel.auto(el);
+  }
+  filtersEl.addEventListener('click', function (e) { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; renderWork(); } });
+  renderWork();
+
+  document.getElementById('allNews').innerHTML = NEWS.map(function (n) {
+    return '<article class="news-line" data-hover><div class="eyebrow">' + fmtDate(n.date) + '</div><div><h3>' + esc(n.title) + '</h3><p>' + esc(n.body) + '</p></div><div class="frame">' + cv(n.shot) + '</div></article>';
+  }).join('');
+
+  // ---- Directors ----
+  document.getElementById('dirCards').innerHTML = DIRECTORS.map(function (d) {
+    return '<a class="dir-card" href="#director-' + d.slug + '" data-hover><div class="frame">' + cv(d.shot) + '</div><h3>' + esc(d.name) + '</h3><p>' + esc(d.focus) + ' · ' + WORK.filter(function (w) { return w.dir === d.slug; }).length + ' films</p></a>';
+  }).join('');
+
+  let dirPlayer = null, dirShots = [];
+  function renderDirector(d) {
+    const films = WORK.filter(function (w) { return w.dir === d.slug; });
+    document.getElementById('dName').textContent = d.name;
+    document.getElementById('dFocus').textContent = 'Director · ' + d.focus;
+    document.getElementById('dBio').innerHTML = d.bio.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    document.getElementById('dFacts').innerHTML = d.facts.map(function (f) { return '<div><b>' + esc(f[0]) + '</b>' + esc(f[1]) + '</div>'; }).join('');
+    document.getElementById('dCount').textContent = films.length + ' films';
+    const g = document.getElementById('dWork');
+    g.innerHTML = films.map(function (w) { return card(w); }).join('');
+    Reel.auto(g);
+    dirShots = [Object.assign({ dur: 4 }, d.shot)].concat(films.map(function (w) { return Object.assign({ dur: 3.4 }, w.shot); }));
+    if (dirPlayer) dirPlayer.destroy();
+    dirPlayer = Reel.player(document.getElementById('dirCanvas'), dirShots, { autoplay: true });
+    document.getElementById('dWatch').onclick = function () {
+      openPlayer({ eyebrow: d.name + ' · Director’s reel', title: esc(d.name) + ' <i>Reel</i>', shots: dirShots, credits: [['Director', d.name], ['Representation', 'Quarry & Lane'], ['Focus', d.focus]] });
+    };
+  }
+
+  // ---- Contact ----
+  const REPS = [
+    { role: 'New business', name: 'Dana Whitcombe', email: 'dana@quarryandlane.example', phone: '416 555 0142' },
+    { role: 'Production', name: 'Sam Petrakis', email: 'production@quarryandlane.example', phone: '416 555 0157' },
+    { role: 'Studio B bookings', name: 'Jules Amari', email: 'studio@quarryandlane.example', phone: '416 555 0163' }
+  ];
+  document.getElementById('reps').innerHTML = REPS.map(function (r) {
+    return '<div class="rep"><div class="eyebrow">' + esc(r.role) + '</div><h3>' + esc(r.name) + '</h3>' +
+      '<div class="line"><span>' + r.email + '</span><button class="copy" data-copy="' + r.email + '">Copy</button></div>' +
+      '<div class="line" style="margin-top:6px;"><span>' + r.phone + '</span><button class="copy" data-copy="' + r.phone + '">Copy</button></div></div>';
+  }).join('');
+  document.addEventListener('click', function (e) {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    const v = b.dataset.copy;
+    const done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400); };
+    try { navigator.clipboard.writeText(v).then(done, function () { selectText(b.previousElementSibling); }); } catch (err) { selectText(b.previousElementSibling); }
+  });
+  function selectText(el) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  document.getElementById('brief').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const f = e.target;
+    if (!f.reportValidity()) return;
+    f.outerHTML = '<p class="sent">Thanks, ' + esc(f.name.value.split(' ')[0]) + '. This is a concept site, so your brief wasn’t sent anywhere. On the live site it goes straight to new business.</p>';
+  });
+
+  // ---- Player modal ----
+  const modal = document.getElementById('modal'), mCanvas = document.getElementById('mCanvas');
+  let mp = null, lastFocus = null;
+  function tc(sec) { const f = Math.floor((sec % 1) * 24), s = Math.floor(sec); return ['00', '00', String(s).padStart(2, '0'), String(f).padStart(2, '0')].join(':'); }
+  function openPlayer(o) {
+    lastFocus = document.activeElement;
+    document.getElementById('mEyebrow').textContent = o.eyebrow;
+    document.getElementById('mTitle').innerHTML = o.title;
+    document.getElementById('mCredits').innerHTML = o.credits.map(function (c) { return '<div><span class="eyebrow">' + esc(c[0]) + '</span>' + esc(c[1]) + '</div>'; }).join('') +
+      '<div class="m-note">Preview cut. On the live site this is the client’s hosted film with sound.</div>';
+    modal.hidden = false; document.body.style.overflow = 'hidden';
+    hero.pause(); if (dirPlayer) dirPlayer.pause();
+    requestAnimationFrame(function () {
+      mp = Reel.player(mCanvas, o.shots, {
+        autoplay: true,
+        onTime: function (t, total) {
+          document.getElementById('mTc').textContent = tc(t);
+          document.querySelector('#mScrub i').style.width = (t / total * 100) + '%';
+          document.getElementById('mScrub').setAttribute('aria-valuenow', Math.round(t / total * 100));
+        }
+      });
+      document.getElementById('mDur').textContent = tc(mp.total);
+      syncMBtn();
+      document.getElementById('mClose').focus();
+    });
+  }
+  function closePlayer() {
+    if (mp) { mp.destroy(); mp = null; }
+    modal.hidden = true; document.body.style.overflow = '';
+    route(true);
+    if (lastFocus) lastFocus.focus();
+  }
+  function syncMBtn() { const b = document.getElementById('mPlay'); b.innerHTML = mp && mp.playing ? '<span class="bars"><i></i><i></i></span>' : '<span class="tri"></span>'; b.setAttribute('aria-label', mp && mp.playing ? 'Pause' : 'Play'); }
+  document.getElementById('mClose').addEventListener('click', closePlayer);
+  document.getElementById('mPlay').addEventListener('click', function () { if (mp) { mp.toggle(); syncMBtn(); } });
+  mCanvas.addEventListener('click', function () { if (mp) { mp.toggle(); syncMBtn(); } });
+  document.getElementById('mScrub').addEventListener('click', function (e) {
+    if (!mp) return; const r = this.getBoundingClientRect();
+    mp.seek(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * mp.total);
+    document.querySelector('#mScrub i').style.width = ((e.clientX - r.left) / r.width * 100) + '%';
+  });
+  document.addEventListener('keydown', function (e) { if (!modal.hidden && e.key === 'Escape') closePlayer(); });
+  document.addEventListener('click', function (e) {
+    const c = e.target.closest('[data-work]'); if (!c) return;
+    const w = WORK[+c.dataset.work];
+    const shots = [Object.assign({ dur: 3.2 }, w.shot), { scene: w.shot.scene, palette: w.shot.palette, seed: w.shot.seed + 100, dur: 2.6, offset: 4 }, { scene: D[w.dir].shot.scene, palette: w.shot.palette, seed: w.shot.seed + 200, dur: 3 }];
+    openPlayer({ eyebrow: w.type + ' · ' + w.len, title: esc(w.brand) + ' <i>' + esc(w.title) + '</i>', shots: shots, credits: w.credits });
+  });
+
+  // ---- Section toggles (CMS visibility demo) ----
+  const SECTIONS = [['intro', 'Intro'], ['work', 'Selected work'], ['directors', 'Directors'], ['news', 'News'], ['space', 'The space']];
+  let hiddenSecs = [];
+  try { hiddenSecs = JSON.parse(localStorage.getItem('ql-hidden') || '[]'); } catch (e) { hiddenSecs = []; }
+  function applySecs() {
+    SECTIONS.forEach(function (s) { const el = document.querySelector('[data-section="' + s[0] + '"]'); if (el) el.hidden = hiddenSecs.indexOf(s[0]) > -1; });
+  }
+  document.getElementById('editList').innerHTML = SECTIONS.map(function (s) {
+    return '<label for="sec-' + s[0] + '">' + s[1] + '<input type="checkbox" id="sec-' + s[0] + '" data-sec="' + s[0] + '"' + (hiddenSecs.indexOf(s[0]) > -1 ? '' : ' checked') + '></label>';
+  }).join('');
+  document.getElementById('editList').addEventListener('change', function (e) {
+    const k = e.target.dataset.sec; if (!k) return;
+    hiddenSecs = hiddenSecs.filter(function (x) { return x !== k; }); if (!e.target.checked) hiddenSecs.push(k);
+    try { localStorage.setItem('ql-hidden', JSON.stringify(hiddenSecs)); } catch (err) {}
+    applySecs();
+  });
+  const editBtn = document.getElementById('editBtn'), editPanel = document.getElementById('editPanel');
+  editBtn.addEventListener('click', function () {
+    editPanel.hidden = !editPanel.hidden; editBtn.setAttribute('aria-expanded', String(!editPanel.hidden));
+    editBtn.textContent = editPanel.hidden ? 'Show / hide sections' : 'Done';
+    if (!editPanel.hidden && currentView !== 'home') location.hash = 'home';
+  });
+  applySecs();
+
+  // ---- Router ----
+  const hd = document.getElementById('hd'), drawer = document.getElementById('drawer'), menuBtn = document.getElementById('menuBtn');
+  let currentView = 'home', spacePlayer = null;
+  const NAVMAP = { work: 'work', news: 'work', directors: 'directors', director: 'directors', about: 'about', space: 'space', contact: 'contact' };
+  function route(keepScroll) {
+    const h = decodeURIComponent(location.hash.slice(1));
+    let v = 'home';
+    if (h.indexOf('director-') === 0 && D[h.slice(9)]) v = 'director';
+    else if (['work', 'news', 'directors', 'about', 'space', 'contact'].indexOf(h) > -1) v = h;
+    const changed = v !== currentView || v === 'director';
+    currentView = v;
+    document.querySelectorAll('.view').forEach(function (el) { el.hidden = el.dataset.view !== v; });
+    document.querySelectorAll('[data-nav]').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === NAVMAP[v]); });
+    if (v === 'director' && changed && keepScroll !== true) renderDirector(D[h.slice(9)]);
+    if (v !== 'director' && dirPlayer) dirPlayer.pause();
+    if (v === 'director' && keepScroll === true && dirPlayer) dirPlayer.play();
+    if (v === 'space') { if (!spacePlayer) spacePlayer = Reel.player(document.getElementById('spaceCanvas'), [{ scene: 'cyc', palette: 'frost', seed: 3, dur: 5 }, { scene: 'window', palette: 'frost', seed: 6, dur: 4 }, { scene: 'cyc', palette: 'dusk', seed: 9, dur: 4 }], { autoplay: true }); else spacePlayer.play(); }
+    else if (spacePlayer) spacePlayer.pause();
+    if (v === 'home') { if (keepScroll === true || !hero.playing) { if (!Reel.reduced) hero.play(); syncHeroBtn(); } } else hero.pause();
+    drawer.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = 'Menu';
+    if (keepScroll !== true && changed) window.scrollTo(0, 0);
+    requestAnimationFrame(function () { Reel.auto(document); onScroll(); });
+  }
+  function onScroll() { hd.classList.toggle('solid', currentView !== 'home' && currentView !== 'director' && currentView !== 'space' || window.scrollY > 40 || !drawer.hidden); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('hashchange', function () { route(); });
+  menuBtn.addEventListener('click', function () {
+    drawer.hidden = !drawer.hidden; menuBtn.setAttribute('aria-expanded', String(!drawer.hidden)); menuBtn.textContent = drawer.hidden ? 'Menu' : 'Close';
+    document.body.style.overflow = drawer.hidden ? '' : 'hidden'; onScroll();
+  });
+  drawer.addEventListener('click', function (e) { if (e.target.closest('a')) { document.body.style.overflow = ''; } });
+  currentView = '';
+  route();
+})();
+</script>
+</body>
+</html>
